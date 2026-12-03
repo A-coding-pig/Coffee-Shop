@@ -1,4 +1,6 @@
 const SAVE_KEY = "cozy-coffee-shop-save-v1";
+const SAVE_FORMAT = "cozy-coffee-shop-save";
+const SAVE_VERSION = 1;
 
 const DRINKS = [
   { id: "espresso", name: "浓缩咖啡", cost: 2, price: 6, stock: 12, buyPrice: 2 },
@@ -21,18 +23,47 @@ let game = loadGame();
 const $ = (id) => document.getElementById(id);
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 
+function normalizeGame(data) {
+  if (!data || typeof data !== "object" || Array.isArray(data)) {
+    throw new Error("存档内容不是有效对象");
+  }
+  if (!["day", "coins", "reputation", "sales"].every((key) => Number.isFinite(data[key]))) {
+    throw new Error("存档中的经营数据不完整");
+  }
+  if (!Number.isInteger(data.day) || data.day < 1 || data.coins < 0 ||
+      data.reputation < 0 || data.reputation > 100 || data.sales < 0) {
+    throw new Error("存档中的数值超出有效范围");
+  }
+  if (!Array.isArray(data.drinks) || !Array.isArray(data.log) ||
+      !data.log.every((item) => typeof item === "string")) {
+    throw new Error("存档中的商品或记录格式不正确");
+  }
+
+  const drinks = DRINKS.map((baseDrink) => {
+    const savedDrink = data.drinks.find((drink) => drink && drink.id === baseDrink.id);
+    if (!savedDrink || !Number.isInteger(savedDrink.price) || savedDrink.price < 1 ||
+        !Number.isInteger(savedDrink.stock) || savedDrink.stock < 0) {
+      throw new Error(`存档中的${baseDrink.name}数据无效`);
+    }
+    return { ...baseDrink, price: savedDrink.price, stock: savedDrink.stock };
+  });
+
+  return {
+    ...defaultGame,
+    day: data.day,
+    coins: data.coins,
+    reputation: data.reputation,
+    sales: data.sales,
+    open: false,
+    drinks,
+    log: data.log.slice(0, 20)
+  };
+}
+
 function loadGame() {
   try {
     const saved = localStorage.getItem(SAVE_KEY);
-    if (saved) {
-      const parsed = JSON.parse(saved);
-      // 兼容旧存档：以后增加饮品数据时也会补齐新商品。
-      parsed.drinks = DRINKS.map((drink) => ({
-        ...drink,
-        ...(parsed.drinks || []).find((savedDrink) => savedDrink.id === drink.id)
-      }));
-      return { ...defaultGame, ...parsed };
-    }
+    if (saved) return normalizeGame(JSON.parse(saved));
   } catch (error) {
     console.warn("存档读取失败", error);
   }
@@ -74,7 +105,12 @@ function render() {
     </div>
   `).join("");
 
-  $("log").innerHTML = game.log.map((item) => `<div>› ${item}</div>`).join("");
+  const log = $("log");
+  log.replaceChildren(...game.log.map((item) => {
+    const line = document.createElement("div");
+    line.textContent = `› ${item}`;
+    return line;
+  }));
 
   const openButton = $("openButton");
   openButton.disabled = game.open;
@@ -143,16 +179,13 @@ function startDay() {
       income += drink.price;
       sold += 1;
 
-      // 合理价位带来好评；明显高于参考价会让顾客觉得贵。
       if (drink.price <= fairPrice * 1.05) satisfaction += 1;
       else if (drink.price > fairPrice * 1.35) satisfaction -= 1;
     } else if (drink.price > willingnessToPay) {
-      // 顾客因价格超预算离开，会降低对店铺的印象。
       satisfaction -= 1;
     }
   }
 
-  const oldReputation = game.reputation;
   const reputationChange = consideredCustomers
     ? clamp(Math.round(satisfaction / Math.max(2, consideredCustomers * 0.6)), -3, 3)
     : 0;
@@ -174,6 +207,47 @@ function startDay() {
   setMessage(`营业结束！卖出 ${sold} 杯，收入 $${income}。${reputationText}。价格贴近顾客预算更容易成交。`);
 }
 
+function exportSave() {
+  const payload = {
+    format: SAVE_FORMAT,
+    version: SAVE_VERSION,
+    exportedAt: new Date().toISOString(),
+    game
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = `coffee-shop-save-day-${game.day}.json`;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(url);
+  setMessage("存档文件已导出，请妥善保存。");
+}
+
+async function importSave(file) {
+  if (!file) return;
+  try {
+    const payload = JSON.parse(await file.text());
+    if (!payload || payload.format !== SAVE_FORMAT || payload.version !== SAVE_VERSION) {
+      throw new Error("这不是受支持的咖啡小店存档文件");
+    }
+    const importedGame = normalizeGame(payload.game);
+    if (!window.confirm(`确定导入第 ${importedGame.day} 天的存档吗？这会覆盖当前浏览器中的进度。`)) return;
+
+    game = importedGame;
+    saveGame();
+    render();
+    setMessage(`已导入第 ${game.day} 天的存档。`);
+  } catch (error) {
+    console.error("存档导入失败", error);
+    setMessage(`导入失败：${error.message || "文件无法读取"}`);
+  } finally {
+    $("importFile").value = "";
+  }
+}
+
 $("stockList").addEventListener("click", (event) => {
   const button = event.target.closest("[data-buy]");
   if (button) buyStock(button.dataset.buy);
@@ -185,6 +259,9 @@ $("stockList").addEventListener("change", (event) => {
 
 $("openButton").addEventListener("click", startDay);
 $("saveButton").addEventListener("click", () => saveGame(true));
+$("exportButton").addEventListener("click", exportSave);
+$("importButton").addEventListener("click", () => $("importFile").click());
+$("importFile").addEventListener("change", (event) => importSave(event.target.files[0]));
 
 $("pauseButton").addEventListener("click", () => {
   saveGame();

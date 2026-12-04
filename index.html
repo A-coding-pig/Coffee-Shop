@@ -1,69 +1,18 @@
-<!doctype html>
-<html lang="zh-CN">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>像素咖啡小店</title>
-  <link rel="stylesheet" href="styles.css" />
-</head>
-<body>
-  <main class="game-shell">
-    <header class="topbar">
-      <div>
-        <p class="eyebrow">像素咖啡小店</p>
-        <h1 id="dayTitle">第 1 天</h1>
-      </div>
-      <div class="top-actions">
-        <span class="coin">$ <strong id="coins">120</strong></span>
-        <button id="pauseButton" class="pixel-button">暂停</button>
-      </div>
-    </header>
-
-    <section class="shop-stage" aria-label="咖啡小店">
-      <div class="awning"><span>COFFEE</span></div>
-      <div class="window"><div class="plant">♣</div><div class="cup">☕</div></div>
       <div class="counter">
         <div class="machine"><i></i><i></i><i></i></div>
+        <div class="shopkeeper" aria-label="猫店主" role="img">
+          <div class="cat-ear cat-ear-left"></div>
+          <div class="cat-ear cat-ear-right"></div>
+          <div class="cat-head">
+            <span class="cat-eye cat-eye-left"></span>
+            <span class="cat-eye cat-eye-right"></span>
+            <span class="cat-nose"></span>
+            <span class="cat-whiskers cat-whiskers-left"></span>
+            <span class="cat-whiskers cat-whiskers-right"></span>
+          </div>
+          <div class="cat-apron"></div>
+          <div class="cat-paw cat-paw-left"></div>
+          <div class="cat-paw cat-paw-right"></div>
+        </div>
         <div class="sign">今日营业中</div>
       </div>
-      <div id="customer" class="customer">•ᴗ•</div>
-    </section>
-
-    <section class="dashboard">
-      <div class="panel stock-panel">
-        <h2>库存与定价</h2>
-        <div id="stockList"></div>
-      </div>
-
-      <div class="panel action-panel">
-        <h2>今日经营</h2>
-        <div class="stats">
-          <div><span>好感度</span><strong id="reputation">50</strong></div>
-          <div><span>今日销量</span><strong id="sales">0</strong></div>
-        </div>
-        <button id="openButton" class="pixel-button primary">开始营业</button>
-        <button id="saveButton" class="pixel-button">手动存档</button>
-        <div class="save-actions">
-          <button id="exportButton" class="pixel-button">导出存档</button>
-          <button id="importButton" class="pixel-button">导入存档</button>
-          <input id="importFile" type="file" accept=".json,application/json" hidden>
-        </div>
-        <p id="message" class="message">准备好迎接第一位客人了吗？</p>
-      </div>
-
-      <div class="panel log-panel">
-        <h2>今日记录</h2>
-        <div id="log" class="log"></div>
-      </div>
-    </section>
-  </main>
-
-  <dialog id="pauseDialog">
-    <h2>游戏暂停</h2>
-    <p>小店正在休息，进度会自动保存。</p>
-    <button id="resumeButton" class="pixel-button primary">继续游戏</button>
-  </dialog>
-
-  <script src="game.js"></script>
-</body>
-</html>

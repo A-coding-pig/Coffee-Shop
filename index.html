@@ -1,18 +1,93 @@
-      <div class="counter">
-        <div class="machine"><i></i><i></i><i></i></div>
-        <div class="shopkeeper" aria-label="猫店主" role="img">
-          <div class="cat-ear cat-ear-left"></div>
-          <div class="cat-ear cat-ear-right"></div>
-          <div class="cat-head">
-            <span class="cat-eye cat-eye-left"></span>
-            <span class="cat-eye cat-eye-right"></span>
-            <span class="cat-nose"></span>
-            <span class="cat-whiskers cat-whiskers-left"></span>
-            <span class="cat-whiskers cat-whiskers-right"></span>
-          </div>
-          <div class="cat-apron"></div>
-          <div class="cat-paw cat-paw-left"></div>
-          <div class="cat-paw cat-paw-right"></div>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#ffe6a9" />
+  <title>像素咖啡小店</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">☕ 猫咪的复古咖啡馆</p>
+        <h1 id="dayTitle">第 1 天</h1>
+      </div>
+      <div class="top-actions">
+        <span class="coin" aria-label="金币">$ <strong id="coins">120</strong></span>
+        <button id="pauseButton" class="pixel-button" type="button">暂停</button>
+      </div>
+    </header>
+
+    <section class="shop-stage" aria-label="猫咪咖啡小店场景">
+      <div class="sun"></div>
+      <div class="awning"><span>MEOW COFFEE</span></div>
+      <div class="window" aria-label="窗台上的植物和咖啡">
+        <div class="plant" aria-hidden="true">♣</div>
+        <div class="cup" aria-hidden="true">☕</div>
+      </div>
+      <div class="counter" aria-label="咖啡柜台">
+        <div class="machine" aria-label="咖啡机"><i></i><i></i><i></i></div>
+        <div class="shopkeeper" role="img" aria-label="穿着围裙的可爱猫咪店主">
+          <span class="cat-tail"></span>
+          <span class="cat-ear cat-ear-left"></span>
+          <span class="cat-ear cat-ear-right"></span>
+          <span class="cat-head">
+            <i class="cat-eye cat-eye-left"></i>
+            <i class="cat-eye cat-eye-right"></i>
+            <i class="cat-cheek cat-cheek-left"></i>
+            <i class="cat-cheek cat-cheek-right"></i>
+            <i class="cat-nose"></i>
+            <i class="cat-mouth"></i>
+            <i class="cat-whiskers cat-whiskers-left"></i>
+            <i class="cat-whiskers cat-whiskers-right"></i>
+          </span>
+          <span class="cat-body"><i class="apron-heart">♥</i></span>
+          <span class="cat-paw cat-paw-left"></span>
+          <span class="cat-paw cat-paw-right"></span>
         </div>
         <div class="sign">今日营业中</div>
       </div>
+      <div id="customer" class="customer" role="img" aria-label="等待点单的顾客"><span>•ᴗ•</span></div>
+      <div class="floor-tiles" aria-hidden="true"></div>
+    </section>
+
+    <section class="dashboard" aria-label="店铺经营面板">
+      <div class="panel stock-panel">
+        <h2><span class="heading-icon">▣</span> 库存与定价</h2>
+        <div id="stockList"></div>
+      </div>
+
+      <div class="panel action-panel">
+        <h2><span class="heading-icon">♥</span> 今日经营</h2>
+        <div class="stats">
+          <div><span>好感度</span><strong id="reputation">50</strong></div>
+          <div><span>今日销量</span><strong id="sales">0</strong></div>
+        </div>
+        <button id="openButton" class="pixel-button primary" type="button">开始营业</button>
+        <button id="saveButton" class="pixel-button" type="button">手动存档</button>
+        <div class="save-actions">
+          <button id="exportButton" class="pixel-button" type="button">导出存档</button>
+          <button id="importButton" class="pixel-button" type="button">导入存档</button>
+          <input id="importFile" type="file" accept=".json,application/json" hidden>
+        </div>
+        <p id="message" class="message" aria-live="polite">准备好迎接第一位客人了吗？喵～</p>
+      </div>
+
+      <div class="panel log-panel">
+        <h2><span class="heading-icon">✎</span> 今日记录</h2>
+        <div id="log" class="log" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="pauseDialog" aria-labelledby="pauseTitle">
+    <h2 id="pauseTitle">游戏暂停</h2>
+    <p>猫咪店主正在休息，进度会自动保存。</p>
+    <button id="resumeButton" class="pixel-button primary" type="button">继续游戏</button>
+  </dialog>
+
+  <script src="game.js"></script>
+</body>
+</html>

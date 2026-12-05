@@ -10,30 +10,25 @@
 <body>
   <main class="game-shell">
     <header class="topbar">
-      <div>
-        <p class="eyebrow">☕ 猫咪的复古咖啡馆</p>
-        <h1 id="dayTitle">第 1 天</h1>
-      </div>
-      <div class="top-actions">
-        <span class="coin" aria-label="金币">$ <strong id="coins">120</strong></span>
-        <button id="pauseButton" class="pixel-button" type="button">暂停</button>
-      </div>
+      <div><p class="eyebrow">☕ 猫咪的复古咖啡馆</p><h1 id="dayTitle">第 1 天</h1></div>
+      <div class="top-actions"><span class="coin">$ <strong id="coins">120</strong></span><button id="pauseButton" class="pixel-button" type="button">暂停</button></div>
     </header>
 
     <section class="shop-stage" aria-label="猫咪咖啡小店场景">
       <div class="sun"></div>
       <div class="awning"><span>MEOW COFFEE</span></div>
-      <div class="window" aria-label="窗台上的植物和咖啡">
-        <div class="plant" aria-hidden="true">♣</div>
-        <div class="cup" aria-hidden="true">☕</div>
-      </div>
+      <div class="window"><div class="plant">♣</div><div class="cup">☕</div></div>
       <div class="counter" aria-label="咖啡柜台">
         <div class="machine" aria-label="咖啡机"><i></i><i></i><i></i></div>
-        <div class="shopkeeper" role="img" aria-label="穿着围裙的可爱猫咪店主">
+        <div class="shopkeeper" role="img" aria-label="灰色胖胖站立猫咪店主">
           <span class="cat-tail"></span>
+          <span class="cat-leg cat-leg-left"></span>
+          <span class="cat-leg cat-leg-right"></span>
           <span class="cat-ear cat-ear-left"></span>
           <span class="cat-ear cat-ear-right"></span>
           <span class="cat-head">
+            <i class="cat-stripe cat-stripe-left"></i>
+            <i class="cat-stripe cat-stripe-right"></i>
             <i class="cat-eye cat-eye-left"></i>
             <i class="cat-eye cat-eye-right"></i>
             <i class="cat-cheek cat-cheek-left"></i>
@@ -43,51 +38,30 @@
             <i class="cat-whiskers cat-whiskers-left"></i>
             <i class="cat-whiskers cat-whiskers-right"></i>
           </span>
-          <span class="cat-body"><i class="apron-heart">♥</i></span>
+          <span class="cat-body"><i class="apron-pocket"></i><i class="apron-heart">♥</i></span>
           <span class="cat-paw cat-paw-left"></span>
           <span class="cat-paw cat-paw-right"></span>
         </div>
         <div class="sign">今日营业中</div>
       </div>
-      <div id="customer" class="customer" role="img" aria-label="等待点单的顾客"><span>•ᴗ•</span></div>
-      <div class="floor-tiles" aria-hidden="true"></div>
+      <div id="customer" class="customer"><span>•ᴗ•</span></div>
+      <div class="floor-tiles"></div>
     </section>
 
-    <section class="dashboard" aria-label="店铺经营面板">
-      <div class="panel stock-panel">
-        <h2><span class="heading-icon">▣</span> 库存与定价</h2>
-        <div id="stockList"></div>
-      </div>
-
+    <section class="dashboard">
+      <div class="panel stock-panel"><h2>库存与定价</h2><div id="stockList"></div></div>
       <div class="panel action-panel">
-        <h2><span class="heading-icon">♥</span> 今日经营</h2>
-        <div class="stats">
-          <div><span>好感度</span><strong id="reputation">50</strong></div>
-          <div><span>今日销量</span><strong id="sales">0</strong></div>
-        </div>
+        <h2>今日经营</h2>
+        <div class="stats"><div><span>好感度</span><strong id="reputation">50</strong></div><div><span>今日销量</span><strong id="sales">0</strong></div></div>
         <button id="openButton" class="pixel-button primary" type="button">开始营业</button>
         <button id="saveButton" class="pixel-button" type="button">手动存档</button>
-        <div class="save-actions">
-          <button id="exportButton" class="pixel-button" type="button">导出存档</button>
-          <button id="importButton" class="pixel-button" type="button">导入存档</button>
-          <input id="importFile" type="file" accept=".json,application/json" hidden>
-        </div>
+        <div class="save-actions"><button id="exportButton" class="pixel-button" type="button">导出存档</button><button id="importButton" class="pixel-button" type="button">导入存档</button><input id="importFile" type="file" accept=".json,application/json" hidden></div>
         <p id="message" class="message" aria-live="polite">准备好迎接第一位客人了吗？喵～</p>
       </div>
-
-      <div class="panel log-panel">
-        <h2><span class="heading-icon">✎</span> 今日记录</h2>
-        <div id="log" class="log" aria-live="polite"></div>
-      </div>
+      <div class="panel log-panel"><h2>今日记录</h2><div id="log" class="log"></div></div>
     </section>
   </main>
-
-  <dialog id="pauseDialog" aria-labelledby="pauseTitle">
-    <h2 id="pauseTitle">游戏暂停</h2>
-    <p>猫咪店主正在休息，进度会自动保存。</p>
-    <button id="resumeButton" class="pixel-button primary" type="button">继续游戏</button>
-  </dialog>
-
+  <dialog id="pauseDialog"><h2>游戏暂停</h2><p>猫咪店主正在休息。</p><button id="resumeButton" class="pixel-button primary" type="button">继续游戏</button></dialog>
   <script src="game.js"></script>
 </body>
 </html>
